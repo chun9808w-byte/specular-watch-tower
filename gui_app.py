@@ -10,13 +10,14 @@ import customtkinter as ctk
 
 import database
 import theme
-from face_engine import FaceEngine
+from engines.face_engine import FaceEngine
 from pages.dashboard_page import DashboardPage
 from pages.manage_users_page import ManageUsersPage
 from pages.recognition_page import RecognitionPage
 from pages.settings_page import SettingsPage
 from pages.attendance_page import AttendancePage
 from pages.view_attendance_page import ViewAttendancePage
+from pages.event_log_page import EventLogPage
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
@@ -46,6 +47,7 @@ class App(ctk.CTk):
             "recognition": RecognitionPage(self.content, self),
             "attendance": AttendancePage(self.content, self),
             "view_attendance": ViewAttendancePage(self.content, self),
+            "event_log": EventLogPage(self.content, self),
             "settings": SettingsPage(self.content, self),
         }
         for page in self.pages.values():
@@ -71,6 +73,7 @@ class App(ctk.CTk):
             ("🎥  Recognition", "recognition"),
             ("🧾  Collect Attendance", "attendance"),
             ("📋  View Attendance", "view_attendance"),
+            ("📝  Event Log", "event_log"),
             ("⚙️  Settings", "settings"),
         ]
         nav_start_row = 2

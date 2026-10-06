@@ -3,7 +3,7 @@ import customtkinter as ctk
 
 import database
 import theme
-from recognition_engine import run_recognition
+from engines.recognition_engine import run_recognition
 
 
 class RecognitionPage(ctk.CTkFrame):

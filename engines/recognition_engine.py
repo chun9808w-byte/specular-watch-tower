@@ -11,8 +11,10 @@ import onnxruntime as ort
 
 import database
 import config as app_config
+from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DETECTOR_MODEL = os.path.join(BASE_DIR, "models", "face_detection_yunet_2023mar.onnx")
 RECOGNIZER_MODEL = os.path.join(BASE_DIR, "models", "face_recognition_sface_2021dec.onnx")
 ANTISPOOF_MODEL = os.path.join(BASE_DIR, "models", "MiniFASNetV2.onnx")
@@ -26,6 +28,15 @@ ZOOM_CONTEXT = 2.5
 MIN_FACE_SIZE_FOR_ZOOM = 35
 DETECTION_WIDTH = 640
 ANTISPOOF_SCALE = 2.7
+LOG_COOLDOWN_SECONDS = 15  # don't re-log the same name more often than this
+
+
+WINDOW_NAME = "Efficient Face Recognition"
+WINDOW_WIDTH = 1280
+WINDOW_HEIGHT = 720
+LEFT_PANEL_WIDTH = int(WINDOW_WIDTH * 0.8)    # main recognition feed
+RIGHT_PANEL_WIDTH = WINDOW_WIDTH - LEFT_PANEL_WIDTH  # zoom thumbnails
+MAX_ZOOM_THUMBNAILS = 3
 
 cv.setNumThreads(2)
 
@@ -91,19 +102,24 @@ def create_zoomed_face_region(image, face):
     return zoomed, x1, y1, ZOOM_FACTOR
 
 
-def make_zoom_grid(images, tile_width=320, tile_height=240):
-    if len(images) == 0:
-        return None
-    tiles = [cv.resize(image, (tile_width, tile_height)) for image in images]
-    columns = 2
-    rows = []
-    for i in range(0, len(tiles), columns):
-        row_tiles = tiles[i:i + columns]
-        if len(row_tiles) < columns:
-            blank = np.zeros((tile_height, tile_width, 3), dtype=np.uint8)
-            row_tiles.append(blank)
-        rows.append(np.hstack(row_tiles))
-    return np.vstack(rows)
+def build_zoom_panel(zoom_previews, panel_width, panel_height, max_thumbnails=MAX_ZOOM_THUMBNAILS):
+    """Stacks up to `max_thumbnails` zoom crops into a fixed-size side panel."""
+    panel = np.zeros((panel_height, panel_width, 3), dtype=np.uint8)
+    cv.putText(panel, "Zoom", (10, 24), cv.FONT_HERSHEY_SIMPLEX, 0.6, (200, 200, 200), 1)
+
+    if not zoom_previews:
+        return panel
+
+    shown = zoom_previews[:max_thumbnails]
+    thumb_height = (panel_height - 30) // len(shown)
+
+    y = 30
+    for preview in shown:
+        thumb = cv.resize(preview, (panel_width, thumb_height))
+        panel[y:y + thumb_height, 0:panel_width] = thumb
+        y += thumb_height
+
+    return panel
 
 
 def crop_for_antispoof(image, face):
@@ -163,10 +179,14 @@ def run_recognition(stop_event):
     if not camera.isOpened():
         print("Could not open webcam.")
         return
+    cv.namedWindow(WINDOW_NAME, cv.WINDOW_AUTOSIZE)
+    frame_number = 0
 
     frame_number = 0
     last_results = []
     zoom_previews = []
+    last_logged = {}  # name -> last time (seconds) they were logged
+    session_id = f"recognition_{datetime.now():%Y%m%d_%H%M%S}"
     fps_counter, fps = 0, 0
     fps_start = time.time()
 
@@ -241,8 +261,14 @@ def run_recognition(stop_event):
 
                     is_live, liveness_score, _ = check_liveness(frame, full_face)
 
+                    now_t = time.time()
+
                     if not is_live:
                         name, similarity, color = "SPOOF", liveness_score, (0, 165, 255)
+
+                        if now_t - last_logged.get("__SPOOF__", 0) >= LOG_COOLDOWN_SECONDS:
+                            database.log_event("Unknown", "spoof", 0.0, liveness_score, session_id)
+                            last_logged["__SPOOF__"] = now_t
                     else:
                         embedding = get_embedding(frame, full_face)
                         best_name, best_similarity = "Unknown", -1.0
@@ -252,10 +278,16 @@ def run_recognition(stop_event):
                                 best_similarity, best_name = score, known_name
 
                         if best_similarity >= MATCH_THRESHOLD:
+                            log_name, status = best_name, "known"
                             name, color = f"{best_name} LIVE:{liveness_score:.2f}", (0, 255, 0)
                         else:
+                            log_name, status = "Unknown", "unknown"
                             name, color = f"Unknown LIVE:{liveness_score:.2f}", (0, 255, 255)
                         similarity = best_similarity
+
+                        if now_t - last_logged.get(log_name, 0) >= LOG_COOLDOWN_SECONDS:
+                            database.log_event(log_name, status, best_similarity, liveness_score, session_id)
+                            last_logged[log_name] = now_t
 
                     last_results.append((x, y, fw, fh, name, similarity, color))
 
@@ -274,12 +306,15 @@ def run_recognition(stop_event):
         cv.putText(frame, f"AI rate: ~{30 / DETECTION_INTERVAL:.1f}/sec", (20, 60),
                    cv.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
 
-        cv.imshow("Efficient Face Recognition", frame)
+        main_panel = cv.resize(frame, (LEFT_PANEL_WIDTH, WINDOW_HEIGHT))
+        zoom_panel = build_zoom_panel(zoom_previews, RIGHT_PANEL_WIDTH, WINDOW_HEIGHT)
 
-        if len(zoom_previews) > 0:
-            zoom_grid = make_zoom_grid(zoom_previews)
-            if zoom_grid is not None:
-                cv.imshow("Adaptive Zoom", zoom_grid)
+        canvas = np.zeros((WINDOW_HEIGHT, WINDOW_WIDTH, 3), dtype=np.uint8)
+        canvas[:, :LEFT_PANEL_WIDTH] = main_panel
+        canvas[:, LEFT_PANEL_WIDTH:] = zoom_panel
+        cv.line(canvas, (LEFT_PANEL_WIDTH, 0), (LEFT_PANEL_WIDTH, WINDOW_HEIGHT), (60, 60, 60), 2)
+
+        cv.imshow(WINDOW_NAME, canvas)
 
         if cv.waitKey(1) & 0xFF == ord("q"):
             stop_event.set()

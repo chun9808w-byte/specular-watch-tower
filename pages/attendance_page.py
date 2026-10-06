@@ -5,7 +5,7 @@ import customtkinter as ctk
 
 import database
 import theme
-from attendance_engine import run_attendance
+from engines.attendance_engine import run_attendance
 
 
 class AttendancePage(ctk.CTkFrame):

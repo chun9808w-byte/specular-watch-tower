@@ -14,6 +14,7 @@ import database
 import config as app_config
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DETECTOR_MODEL = os.path.join(BASE_DIR, "models", "face_detection_yunet_2023mar.onnx")
 RECOGNIZER_MODEL = os.path.join(BASE_DIR, "models", "face_recognition_sface_2021dec.onnx")
 ANTISPOOF_MODEL = os.path.join(BASE_DIR, "models", "MiniFASNetV2.onnx")
