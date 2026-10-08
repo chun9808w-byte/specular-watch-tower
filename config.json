@@ -1,5 +1,5 @@
 {
-  "camera_type": "rtsp",
+  "camera_type": "usb",
   "camera_index": 0,
   "camera_rtsp_url": "rtsp://visionguard:135790abc@10.173.143.180:554/stream1",
   "camera_name": "Tapo C200"
