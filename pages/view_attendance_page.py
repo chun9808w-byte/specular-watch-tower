@@ -16,28 +16,50 @@ class ViewAttendancePage(ctk.CTkFrame):
         header = ctk.CTkFrame(self, fg_color="transparent")
         header.grid(row=0, column=0, sticky="ew", padx=32, pady=(28, 4))
         header.grid_columnconfigure(0, weight=1)
-        ctk.CTkLabel(header, text="Attendance Records", font=theme.FONT_TITLE,
-                     text_color=theme.TEXT_PRIMARY).grid(row=0, column=0, sticky="w")
-        ctk.CTkButton(header, text="Refresh", width=100, fg_color=theme.BG_CARD,
-                      hover_color="#2a2e3d", command=self.refresh_sessions).grid(row=0, column=1, sticky="e")
+        ctk.CTkLabel(
+            header,
+            text="Attendance Records",
+            font=theme.FONT_TITLE,
+            text_color=theme.TEXT_PRIMARY,
+        ).grid(row=0, column=0, sticky="w")
+        ctk.CTkButton(
+            header,
+            text="Refresh",
+            width=100,
+            fg_color=theme.BG_CARD,
+            hover_color="#2a2e3d",
+            command=self.refresh_sessions,
+        ).grid(row=0, column=1, sticky="e")
 
         picker_row = ctk.CTkFrame(self, fg_color="transparent")
         picker_row.grid(row=1, column=0, sticky="ew", padx=32, pady=(0, 8))
-        ctk.CTkLabel(picker_row, text="Session", font=theme.FONT_BODY,
-                     text_color=theme.TEXT_MUTED).pack(side="left", padx=(0, 8))
+        ctk.CTkLabel(
+            picker_row,
+            text="Session",
+            font=theme.FONT_BODY,
+            text_color=theme.TEXT_MUTED,
+        ).pack(side="left", padx=(0, 8))
         self.session_var = ctk.StringVar(value="No sessions yet")
         self.session_menu = ctk.CTkOptionMenu(
-            picker_row, variable=self.session_var, values=["No sessions yet"],
-            fg_color=theme.BG_CARD, button_color=theme.ACCENT,
-            button_hover_color=theme.ACCENT_HOVER, width=360,
+            picker_row,
+            variable=self.session_var,
+            values=["No sessions yet"],
+            fg_color=theme.BG_CARD,
+            button_color=theme.ACCENT,
+            button_hover_color=theme.ACCENT_HOVER,
+            width=360,
             command=self.on_session_selected,
         )
         self.session_menu.pack(side="left")
 
-        self.summary_label = ctk.CTkLabel(self, text="", font=theme.FONT_SUBTITLE, text_color=theme.TEXT_MUTED)
+        self.summary_label = ctk.CTkLabel(
+            self, text="", font=theme.FONT_SUBTITLE, text_color=theme.TEXT_MUTED
+        )
         self.summary_label.grid(row=2, column=0, padx=32, pady=(0, 12), sticky="w")
 
-        self.list_frame = ctk.CTkScrollableFrame(self, fg_color=theme.BG_CARD, corner_radius=16)
+        self.list_frame = ctk.CTkScrollableFrame(
+            self, fg_color=theme.BG_CARD, corner_radius=16
+        )
         self.list_frame.grid(row=3, column=0, padx=32, pady=(0, 28), sticky="nsew")
         self.list_frame.grid_columnconfigure(1, weight=1)
 
@@ -74,7 +96,9 @@ class ViewAttendancePage(ctk.CTkFrame):
             return
 
         rows = database.get_attendance(session_id=session_id)
-        self.summary_label.configure(text=f"{len(rows)} person(s) present in this session")
+        self.summary_label.configure(
+            text=f"{len(rows)} person(s) present in this session"
+        )
         self._render_rows(rows)
 
     def _render_rows(self, rows):
@@ -82,14 +106,24 @@ class ViewAttendancePage(ctk.CTkFrame):
             widget.destroy()
 
         if not rows:
-            ctk.CTkLabel(self.list_frame, text="No attendance recorded for this session yet.",
-                         font=theme.FONT_BODY, text_color=theme.TEXT_MUTED).grid(
-                row=0, column=0, columnspan=2, padx=20, pady=20, sticky="w")
+            ctk.CTkLabel(
+                self.list_frame,
+                text="No attendance recorded for this session yet.",
+                font=theme.FONT_BODY,
+                text_color=theme.TEXT_MUTED,
+            ).grid(row=0, column=0, columnspan=2, padx=20, pady=20, sticky="w")
             return
 
         for row_idx, (name, date, time_, session_id) in enumerate(rows):
-            ctk.CTkLabel(self.list_frame, text=name, font=theme.FONT_BOLD,
-                         text_color=theme.TEXT_PRIMARY).grid(
-                row=row_idx, column=0, padx=(16, 8), pady=8, sticky="w")
-            ctk.CTkLabel(self.list_frame, text=f"{date}  {time_}", font=theme.FONT_BODY,
-                         text_color=theme.TEXT_MUTED).grid(row=row_idx, column=1, padx=(8, 16), pady=8, sticky="e")
+            ctk.CTkLabel(
+                self.list_frame,
+                text=name,
+                font=theme.FONT_BOLD,
+                text_color=theme.TEXT_PRIMARY,
+            ).grid(row=row_idx, column=0, padx=(16, 8), pady=8, sticky="w")
+            ctk.CTkLabel(
+                self.list_frame,
+                text=f"{date}  {time_}",
+                font=theme.FONT_BODY,
+                text_color=theme.TEXT_MUTED,
+            ).grid(row=row_idx, column=1, padx=(8, 16), pady=8, sticky="e")

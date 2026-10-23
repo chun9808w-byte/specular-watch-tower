@@ -1,3 +1,4 @@
+import queue
 import threading
 from datetime import datetime
 
@@ -5,7 +6,7 @@ import customtkinter as ctk
 
 import database
 import theme
-from attendance_engine import run_attendance
+from engines.attendance_engine import run_attendance
 
 
 class AttendancePage(ctk.CTkFrame):
@@ -14,6 +15,8 @@ class AttendancePage(ctk.CTkFrame):
         self.app = app
         self.stop_event = None
         self.thread = None
+        self.messages = queue.Queue()
+        self.last_error = ""
         self.session_id = None
 
         self.grid_columnconfigure(0, weight=1)
@@ -21,14 +24,28 @@ class AttendancePage(ctk.CTkFrame):
         header = ctk.CTkFrame(self, fg_color="transparent")
         header.grid(row=0, column=0, sticky="ew", padx=32, pady=(28, 4))
         header.grid_columnconfigure(0, weight=1)
-        ctk.CTkLabel(header, text="Collect Attendance", font=theme.FONT_TITLE,
-                     text_color=theme.TEXT_PRIMARY).grid(row=0, column=0, sticky="w")
-        self.toggle_btn = ctk.CTkButton(header, text="Start", width=120, fg_color=theme.ACCENT,
-                                         hover_color=theme.ACCENT_HOVER, command=self.toggle)
+        ctk.CTkLabel(
+            header,
+            text="Collect Attendance",
+            font=theme.FONT_TITLE,
+            text_color=theme.TEXT_PRIMARY,
+        ).grid(row=0, column=0, sticky="w")
+        self.toggle_btn = ctk.CTkButton(
+            header,
+            text="Start",
+            width=120,
+            fg_color=theme.ACCENT,
+            hover_color=theme.ACCENT_HOVER,
+            command=self.toggle,
+        )
         self.toggle_btn.grid(row=0, column=1, sticky="e")
 
-        self.status_label = ctk.CTkLabel(self, text="No session running", font=theme.FONT_SUBTITLE,
-                                          text_color=theme.TEXT_MUTED)
+        self.status_label = ctk.CTkLabel(
+            self,
+            text="No session running",
+            font=theme.FONT_SUBTITLE,
+            text_color=theme.TEXT_MUTED,
+        )
         self.status_label.grid(row=1, column=0, padx=32, pady=(0, 8), sticky="w")
 
         info_card = ctk.CTkFrame(self, fg_color=theme.BG_CARD, corner_radius=16)
@@ -41,7 +58,9 @@ class AttendancePage(ctk.CTkFrame):
                 "they're logged present — once per person, per session.\n\n"
                 "Press 'q' in the camera window, or click Stop here, to end the session."
             ),
-            font=theme.FONT_BODY, text_color=theme.TEXT_MUTED, justify="left",
+            font=theme.FONT_BODY,
+            text_color=theme.TEXT_MUTED,
+            justify="left",
         ).pack(padx=20, pady=20, anchor="w")
 
     def toggle(self):
@@ -52,7 +71,9 @@ class AttendancePage(ctk.CTkFrame):
 
     def start(self):
         if not database.list_people():
-            self.status_label.configure(text="No registered people yet — add someone in Manage Users first.")
+            self.status_label.configure(
+                text="No registered people yet — add someone in Manage Users first."
+            )
             return
 
         label = ctk.CTkInputDialog(
@@ -66,13 +87,20 @@ class AttendancePage(ctk.CTkFrame):
         else:
             self.session_id = f"session_{timestamp}"
 
+        self.last_error = ""
+        while not self.messages.empty():
+            self.messages.get_nowait()
         self.stop_event = threading.Event()
         self.thread = threading.Thread(
-            target=run_attendance, args=(self.stop_event, self.session_id), daemon=True
+            target=run_attendance,
+            args=(self.stop_event, self.session_id, self.messages),
+            daemon=True,
         )
         self.thread.start()
 
-        self.toggle_btn.configure(text="Stop", fg_color=theme.DANGER, hover_color=theme.DANGER_HOVER)
+        self.toggle_btn.configure(
+            text="Stop", fg_color=theme.DANGER, hover_color=theme.DANGER_HOVER
+        )
         self.status_label.configure(text=f"Session running: {self.session_id}")
         self._poll_thread()
 
@@ -82,13 +110,25 @@ class AttendancePage(ctk.CTkFrame):
         self.status_label.configure(text="Ending session...")
 
     def _poll_thread(self):
+        while not self.messages.empty():
+            self.last_error = self.messages.get_nowait()
+            self.status_label.configure(text=self.last_error)
         if self.thread is not None and self.thread.is_alive():
             self.after(300, self._poll_thread)
         else:
             self.thread = None
             self.stop_event = None
-            self.toggle_btn.configure(text="Start", fg_color=theme.ACCENT, hover_color=theme.ACCENT_HOVER)
-            self.status_label.configure(text=f"Session ended: {self.session_id}" if self.session_id else "No session running")
+            self.toggle_btn.configure(
+                text="Start", fg_color=theme.ACCENT, hover_color=theme.ACCENT_HOVER
+            )
+            self.status_label.configure(
+                text=self.last_error
+                or (
+                    f"Session ended: {self.session_id}"
+                    if self.session_id
+                    else "No session running"
+                )
+            )
 
     def on_leave(self):
         if self.thread is not None and self.thread.is_alive():

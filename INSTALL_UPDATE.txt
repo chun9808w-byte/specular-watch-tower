@@ -1,0 +1,20 @@
+SPECULAR WATCH TOWER v1.4 — CODE UPDATE
+
+This small ZIP uses the models and database you already have.
+
+1. Close the running app.
+2. Extract this ZIP into your existing v1.3 project folder — the folder
+   containing gui_app.py, faces.db and models.
+3. Allow the existing code files to be replaced.
+4. Leave your models folder, faces.db and config.json in that folder.
+   They are deliberately not included in this update.
+5. Run setup.bat to update dependencies, then run.bat.
+
+New files engines/matching.py and engines/pipeline.py are required;
+extract the whole ZIP, not just gui_app.py.
+
+Existing registrations still work. To use five-angle enrollment, open
+Manage Users -> Edit -> Recapture 5 Samples.
+
+The first launch migrates your existing database and creates a backup
+named faces.pre-v1.4.db.

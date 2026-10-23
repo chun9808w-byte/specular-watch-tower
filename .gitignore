@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+faces*.db
+faces*.db-*
+config.json
+*-results.csv

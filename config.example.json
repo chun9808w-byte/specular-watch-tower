@@ -1,0 +1,23 @@
+{
+  "camera_type": "usb",
+  "camera_index": 0,
+  "camera_rtsp_url": "",
+  "camera_name": "",
+  "match_threshold": 0.4,
+  "match_margin": 0.06,
+  "attendance_threshold": 0.45,
+  "live_threshold": 0.8,
+  "spoof_threshold": 0.3,
+  "min_face_size": 80,
+  "min_blur": 25.0,
+  "detection_width": 960,
+  "detector_threshold": 0.75,
+  "ai_fps": 8.0,
+  "confirm_frames": 4,
+  "vote_window": 7,
+  "unknown_grace_seconds": 1.5,
+  "unknown_dwell_seconds": 15.0,
+  "attendance_dwell_seconds": 5.0,
+  "save_evidence": true,
+  "evidence_limit": 1000
+}
