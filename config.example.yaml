@@ -1,0 +1,89 @@
+# Copy to config.local.yaml to keep local camera settings out of Git.
+device: cpu                  # cpu | cuda (explicit NVIDIA setup)
+motion:
+  enabled: false             # configurable CPU idle gating; visible people bypass it
+  algorithm: mog2            # mog2 | absdiff
+  width: 320
+  pixel_threshold: 20
+  min_changed_fraction: 0.01
+  check_interval_seconds: 1  # force a scan even if no motion is reported
+  hold_seconds: 1
+  warmup_frames: 3
+source:
+  value: 0                   # webcam index, video path, or RTSP URL
+  env: CHOKEPOINT_SOURCE     # environment override, useful for RTSP credentials
+  live: null                 # auto: webcam/RTSP live, files sequential
+  fps: 20                    # paced input rate; inference samples every third frame
+  open_timeout_ms: 5000
+  read_timeout_ms: 5000
+  reconnect_attempts: 5
+  reconnect_delay_seconds: 1
+detector:
+  path: models/scrfd_2.5g_bnkps.onnx # SCRFD with five keypoints
+  input_size: [416, 416]      # [width, height]
+  score_threshold: 0.55      # body tracking owns continuity; require a clear face
+  nms_threshold: 0.4
+tracker:
+  activation_threshold: 0.5
+  lost_track_buffer: 120
+  matching_threshold: 0.8
+  minimum_consecutive_frames: 1
+body:
+  enabled: true              # body-master identity tracking
+  path: models/yolo11n.onnx  # raw YOLOv8/11 COCO ONNX, no embedded NMS
+  input_size: [416, 416]
+  score_threshold: 0.1
+  nms_threshold: 0.45
+body_reid:
+  enabled: false             # optional OSNet; appearance candidates need a face
+  path: models/osnet_x0_25.onnx
+  similarity_threshold: 0.85
+  margin: 0.1
+  ttl_seconds: 30            # camera-local appearance memory, separate from sessions
+  max_entries: 256
+  every_n_frames: 10
+quality:
+  edge_margin_px: 30        # ignore border-touching faces before ByteTrack
+  min_face_size: 40
+  min_detection_score: 0.55
+  min_blur_variance: 40
+  # Geometric proxies from 5 landmarks; these are not yaw/pitch angles.
+  max_yaw_ratio: 0.35
+  min_pitch_ratio: 0.15
+  max_pitch_ratio: 0.85
+  max_roll_degrees: 30
+recognition:
+  path: models/w600k_mbf.onnx
+  family: arcface             # arcface RGB | adaface BGR; raw ONNX contract in docs/MODELS.md
+  gallery: data/gallery_mbf.npz
+  threshold: 0.45             # cosine similarity; calibrate with held-out subjects
+  margin: 0.06                # best identity minus second-best identity
+  ema_alpha: 0.3              # weight of each new accepted embedding
+  min_samples: 3
+  confirm_matches: 3
+  max_idle_frames: 90
+  every_n_frames: 3
+  acquisition_every_n_frames: 1  # prioritize the first clean samples of a short visit
+  unknown_min_samples: 5
+  unknown_threshold: 0.38     # scores in the gap remain PENDING
+  lock_authorized: true      # skip embeddings until track continuity resets
+sessions:
+  enabled: true
+  ttl_seconds: 900          # 15 minutes since last verified sighting
+  max_sessions: 4096
+  rejoin_threshold: 0.65    # stricter cached-session match on a clean first crop
+  rejoin_margin: 0.12
+  record_mode: expiry_only  # optional daily_and_sessions keeps daily attendance
+supervision:
+  enabled: true
+  unknown_cooldown_seconds: 600
+  unknown_similarity_threshold: 0.6
+  max_unknown_cache: 2048
+  delivery_mode: telegram
+  webhook_url_env: CHOKEPOINT_ALERT_WEBHOOK_URL
+  webhook_token_env: CHOKEPOINT_ALERT_WEBHOOK_TOKEN
+  image_retention_days: 7
+  max_alert_images: 500
+# Normalized polygon. Face center must be inside. Empty = full frame.
+roi: [[0.1, 0.05], [0.9, 0.05], [0.9, 0.95], [0.1, 0.95]]
+output: runs/observations.jsonl

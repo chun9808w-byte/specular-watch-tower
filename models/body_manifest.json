@@ -1,0 +1,133 @@
+{
+  "format_version": 1,
+  "detector": {
+    "filename": "yolo11n.onnx",
+    "sha256": "65127a89e57691b7163ea4e30675eb1190d83eda6e208eb191fb81f8aa69c00d",
+    "bytes": 10558993,
+    "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+    "checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "checkpoint_bytes": 5613764,
+    "export": {
+      "format": "onnx",
+      "imgsz": 640,
+      "batch": 1,
+      "dynamic": true,
+      "opset": 17,
+      "simplify": false,
+      "nms": false,
+      "half": false,
+      "device": "cpu"
+    },
+    "tool_versions": {
+      "torch": "2.5.1+cpu",
+      "torchvision": "0.20.1+cpu",
+      "ultralytics": "8.3.228",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.23.2"
+    },
+    "license": "Ultralytics AGPL-3.0 / Enterprise; see provider terms",
+    "license_url": "https://www.ultralytics.com/license",
+    "contract": {
+      "input": "float32 RGB NCHW, centered 114 letterbox, /255",
+      "output": "raw [1,84,N] COCO xywh+80 probabilities; class 0 is person",
+      "default_size": [
+        640,
+        640
+      ],
+      "dynamic_spatial_dimensions": true
+    }
+  },
+  "reid": {
+    "filename": "osnet_x0_25.onnx",
+    "sha256": "3e2e38db600277ae9a163f0494288b560246b6e7fe5a14410d16892cdae1a7fe",
+    "bytes": 894569,
+    "source_url": "https://raw.githubusercontent.com/KaiyangZhou/deep-person-reid/f8cd150fdf77e8d9e1ed143b7f308c2c609ded50/torchreid/models/osnet.py",
+    "source_sha256": "c7c1c29187d6330f859c91da229271531920464c7011aec13842a086b2263cae",
+    "checkpoint_url": "https://huggingface.co/kaiyangzhou/osnet/resolve/a5c5cc037c24235cda3b21085b93ad77c9616224/osnet_x0_25_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth",
+    "checkpoint_sha256": "cf55163d78fc44c62c82f85ab62d39f10438679b5abe8c698ae08cfa84aa6e18",
+    "checkpoint_bytes": 9336983,
+    "training": "MSMT17 combineall; official OSNet x0.25 Re-ID checkpoint",
+    "tool_versions": {
+      "torch": "2.5.1+cpu",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.23.2"
+    },
+    "license": "Torchreid source: MIT; consult model/dataset terms for weights",
+    "license_url": "https://github.com/KaiyangZhou/deep-person-reid/blob/master/LICENSE",
+    "contract": {
+      "input": "float32 RGB NCHW, crop/resize256x128, /255 then ImageNet mean/std",
+      "output": "[1,512] eval features; caller L2-normalizes",
+      "size": [
+        128,
+        256
+      ],
+      "opset": 17
+    }
+  },
+  "models": [
+    {
+      "filename": "yolo11n.onnx",
+      "sha256": "65127a89e57691b7163ea4e30675eb1190d83eda6e208eb191fb81f8aa69c00d",
+      "bytes": 10558993,
+      "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+      "checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "checkpoint_bytes": 5613764,
+      "export": {
+        "format": "onnx",
+        "imgsz": 640,
+        "batch": 1,
+        "dynamic": true,
+        "opset": 17,
+        "simplify": false,
+        "nms": false,
+        "half": false,
+        "device": "cpu"
+      },
+      "tool_versions": {
+        "torch": "2.5.1+cpu",
+        "torchvision": "0.20.1+cpu",
+        "ultralytics": "8.3.228",
+        "onnx": "1.17.0",
+        "onnxruntime": "1.23.2"
+      },
+      "license": "Ultralytics AGPL-3.0 / Enterprise; see provider terms",
+      "license_url": "https://www.ultralytics.com/license",
+      "contract": {
+        "input": "float32 RGB NCHW, centered 114 letterbox, /255",
+        "output": "raw [1,84,N] COCO xywh+80 probabilities; class 0 is person",
+        "default_size": [
+          640,
+          640
+        ],
+        "dynamic_spatial_dimensions": true
+      }
+    },
+    {
+      "filename": "osnet_x0_25.onnx",
+      "sha256": "3e2e38db600277ae9a163f0494288b560246b6e7fe5a14410d16892cdae1a7fe",
+      "bytes": 894569,
+      "source_url": "https://raw.githubusercontent.com/KaiyangZhou/deep-person-reid/f8cd150fdf77e8d9e1ed143b7f308c2c609ded50/torchreid/models/osnet.py",
+      "source_sha256": "c7c1c29187d6330f859c91da229271531920464c7011aec13842a086b2263cae",
+      "checkpoint_url": "https://huggingface.co/kaiyangzhou/osnet/resolve/a5c5cc037c24235cda3b21085b93ad77c9616224/osnet_x0_25_msmt17_combineall_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip_jitter.pth",
+      "checkpoint_sha256": "cf55163d78fc44c62c82f85ab62d39f10438679b5abe8c698ae08cfa84aa6e18",
+      "checkpoint_bytes": 9336983,
+      "training": "MSMT17 combineall; official OSNet x0.25 Re-ID checkpoint",
+      "tool_versions": {
+        "torch": "2.5.1+cpu",
+        "onnx": "1.17.0",
+        "onnxruntime": "1.23.2"
+      },
+      "license": "Torchreid source: MIT; consult model/dataset terms for weights",
+      "license_url": "https://github.com/KaiyangZhou/deep-person-reid/blob/master/LICENSE",
+      "contract": {
+        "input": "float32 RGB NCHW, crop/resize256x128, /255 then ImageNet mean/std",
+        "output": "[1,512] eval features; caller L2-normalizes",
+        "size": [
+          128,
+          256
+        ],
+        "opset": 17
+      }
+    }
+  ]
+}

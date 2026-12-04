@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chokepoint-face"
+version = "0.1.0"
+description = "Local SCRFD, ByteTrack and tracklet face recognition baseline"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy>=1.26,<3",
+  "opencv-python>=4.10,<5",
+  "supervision>=0.27,<0.28",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6,<7",
+  "onvif-zeep-async==4.3.0",
+]
+
+[project.optional-dependencies]
+cpu = ["onnxruntime>=1.20,<2"]
+gpu = ["onnxruntime-gpu[cuda,cudnn]==1.23.2", "nvidia-cudnn-cu12==9.10.2.21"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "python-multipart>=0.0.20,<1", "psutil>=6,<8", "httpx>=0.28,<1"]
+
+[project.scripts]
+chokepoint = "chokepoint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chokepoint = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

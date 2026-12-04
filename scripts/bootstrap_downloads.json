@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "python": {
+    "version": "3.11.9",
+    "url": "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip",
+    "sha256": "009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b",
+    "bytes": 11249023,
+    "filename": "python-3.11.9-embed-amd64.zip"
+  },
+  "pip": {
+    "version": "26.2.2",
+    "url": "https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl",
+    "sha256": "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70",
+    "bytes": 1819850,
+    "filename": "pip-26.2.2-py3-none-any.whl"
+  },
+  "vc_redist_url": "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+}

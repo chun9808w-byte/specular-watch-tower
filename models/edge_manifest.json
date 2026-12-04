@@ -1,0 +1,62 @@
+{
+  "format_version": 1,
+  "checksum_catalog_url": "https://raw.githubusercontent.com/deepinsight/insightface/c6c3af7bd2d0a0bf4b78c78437357f3521aa5d52/server/backend/insightface_server/models/packages.py",
+  "checksum_verification": "Archives and selected ONNX files match the pinned official catalog.",
+  "verified_at_utc": "2026-11-02T14:28:40.994334+00:00",
+  "weights_terms": "InsightFace non-commercial research only; model terms are separate from code.",
+  "weights_terms_url": "https://www.insightface.ai/",
+  "sources": [
+    {
+      "filename": "buffalo_m.zip",
+      "url": "https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_m.zip",
+      "asset_id": 372348396,
+      "bytes": 275951529,
+      "sha256": "d98264bd8f2dc75cbc2ddce2a14e636e02bb857b3051c234b737bf3b614edca9"
+    },
+    {
+      "filename": "buffalo_sc.zip",
+      "url": "https://github.com/deepinsight/insightface/releases/download/v0.7/buffalo_sc.zip",
+      "asset_id": 102362725,
+      "bytes": 14969382,
+      "sha256": "57d31b56b6ffa911c8a73cfc1707c73cab76efe7f13b675a05223bf42de47c72"
+    }
+  ],
+  "models": [
+    {
+      "filename": "scrfd_2.5g_bnkps.onnx",
+      "original_filename": "det_2.5g.onnx",
+      "archive": "buffalo_m",
+      "sha256": "041f73f47371333d1d17a6fee6c8ab4e6aecabefe398ff32cca4e2d5eaee0af9",
+      "task": "face_detection",
+      "architecture": "SCRFD-2.5GF with five keypoints",
+      "bytes": 3292009
+    },
+    {
+      "filename": "w600k_mbf.onnx",
+      "original_filename": "w600k_mbf.onnx",
+      "archive": "buffalo_sc",
+      "sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f",
+      "task": "face_recognition",
+      "architecture": "MobileFaceNet, WebFace600K, ArcFace preprocessing",
+      "bytes": 13616099
+    }
+  ],
+  "recognition_gallery_note": "MobileFaceNet requires a separate gallery and fresh enrollment. R50 embeddings are not compatible even though both exports output 512 dimensions.",
+  "cpu_smoke_test": {
+    "status": "passed",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "detector_outputs": 9,
+    "embedding_dimensions": 512,
+    "embedding_l2_norm": 0.9999999403953552,
+    "note": "Execution smoke only; not recognition accuracy or live-camera FPS."
+  },
+  "cpu_public_sample_check": {
+    "sample_source": "https://raw.githubusercontent.com/deepinsight/insightface/master/python-package/insightface/data/images/t1.jpg",
+    "faces_detected": 7,
+    "top_detection_score": 0.9171689748764038,
+    "embedding_dimensions": 512,
+    "note": "Existing adapters executed on a public sample; no accuracy or identity benchmark."
+  }
+}

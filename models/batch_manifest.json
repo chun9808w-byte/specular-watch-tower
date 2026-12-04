@@ -1,0 +1,516 @@
+{
+  "format_version": 1,
+  "prepared_at_utc": "2026-11-02T15:11:12.943935+00:00",
+  "conversion": "Nine head transposes H,W,B,C \u2192 B,H,W,C; reshape [-1,C] \u2192 [0,-1,C]; dynamic batch with distinct height/width symbols.",
+  "weights_changed": false,
+  "batch_sizes": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "models": [
+    {
+      "filename": "det_10g_batch.onnx",
+      "bytes": 16927399,
+      "sha256": "ca29e6d071b60f2ea56fd701081fddaa18858fd63325d3a476e0fa369cec3d94",
+      "source_filename": "det_10g.onnx",
+      "source_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "cpu_parity_checks": [
+        {
+          "status": "passed",
+          "input_size": [
+            640,
+            640
+          ],
+          "max_raw_absolute_error": 0.0,
+          "raw_batches": [
+            {
+              "batch": 1,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 1,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": true,
+              "raw_parity": "passed"
+            }
+          ],
+          "decoded_batches_1_to_4": "passed",
+          "note": "CPU numerical parity, not live FPS or recognition accuracy."
+        },
+        {
+          "status": "passed",
+          "input_size": [
+            320,
+            320
+          ],
+          "max_raw_absolute_error": 0.0,
+          "raw_batches": [
+            {
+              "batch": 1,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 1,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": true,
+              "raw_parity": "passed"
+            }
+          ],
+          "decoded_batches_1_to_4": "passed",
+          "note": "CPU numerical parity, not live FPS or recognition accuracy."
+        },
+        {
+          "status": "passed",
+          "input_size": [
+            512,
+            288
+          ],
+          "max_raw_absolute_error": 0.0,
+          "raw_batches": [
+            {
+              "batch": 1,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 1,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": true,
+              "raw_parity": "passed"
+            }
+          ],
+          "decoded_batches_1_to_4": "passed",
+          "note": "CPU numerical parity, not live FPS or recognition accuracy."
+        }
+      ]
+    },
+    {
+      "filename": "scrfd_2.5g_batch.onnx",
+      "bytes": 3295549,
+      "sha256": "f3bd4a5e39d349c5c1583dcb2a3cd638783003e8b626daa4028eba2fdd32711b",
+      "source_filename": "scrfd_2.5g_bnkps.onnx",
+      "source_sha256": "041f73f47371333d1d17a6fee6c8ab4e6aecabefe398ff32cca4e2d5eaee0af9",
+      "cpu_parity_checks": [
+        {
+          "status": "passed",
+          "input_size": [
+            640,
+            640
+          ],
+          "max_raw_absolute_error": 0.0,
+          "raw_batches": [
+            {
+              "batch": 1,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 1,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": true,
+              "raw_parity": "passed"
+            }
+          ],
+          "decoded_batches_1_to_4": "passed",
+          "note": "CPU numerical parity, not live FPS or recognition accuracy."
+        },
+        {
+          "status": "passed",
+          "input_size": [
+            320,
+            320
+          ],
+          "max_raw_absolute_error": 0.0,
+          "raw_batches": [
+            {
+              "batch": 1,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 1,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": true,
+              "raw_parity": "passed"
+            }
+          ],
+          "decoded_batches_1_to_4": "passed",
+          "note": "CPU numerical parity, not live FPS or recognition accuracy."
+        },
+        {
+          "status": "passed",
+          "input_size": [
+            512,
+            288
+          ],
+          "max_raw_absolute_error": 0.0,
+          "raw_batches": [
+            {
+              "batch": 1,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": false,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 1,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 2,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 3,
+              "repeated": true,
+              "raw_parity": "passed"
+            },
+            {
+              "batch": 4,
+              "repeated": true,
+              "raw_parity": "passed"
+            }
+          ],
+          "decoded_batches_1_to_4": "passed",
+          "note": "CPU numerical parity, not live FPS or recognition accuracy."
+        }
+      ]
+    }
+  ],
+  "source_catalogs": [
+    "models/manifest.json",
+    "models/edge_manifest.json"
+  ],
+  "weights_terms": "Original InsightFace model terms remain applicable.",
+  "weights_terms_url": "https://www.insightface.ai/",
+  "validation_image": {
+    "source": "https://raw.githubusercontent.com/deepinsight/insightface/master/python-package/insightface/data/images/t1.jpg",
+    "sha256": "47f682e945b659f93a9e490b9c9c4a2a864abe64dace9e1a2893845ddfd69489",
+    "variants": "original, mirrored, cropped/resized, blank"
+  },
+  "yolo_native_batch_checks": {
+    "source_filename": "yolo11n.onnx",
+    "source_sha256": "65127a89e57691b7163ea4e30675eb1190d83eda6e208eb191fb81f8aa69c00d",
+    "derived_graph_needed": false,
+    "provider": "CPUExecutionProvider",
+    "source_sample": "https://ultralytics.com/images/bus.jpg",
+    "variants": "original,mirrored,cropped/resized,blank",
+    "checks": [
+      {
+        "input_size": [
+          640,
+          640
+        ],
+        "batch": 1,
+        "people_by_frame": [
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          640,
+          640
+        ],
+        "batch": 2,
+        "people_by_frame": [
+          4,
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          640,
+          640
+        ],
+        "batch": 3,
+        "people_by_frame": [
+          4,
+          4,
+          5
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          640,
+          640
+        ],
+        "batch": 4,
+        "people_by_frame": [
+          4,
+          4,
+          5,
+          0
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          320,
+          320
+        ],
+        "batch": 1,
+        "people_by_frame": [
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          320,
+          320
+        ],
+        "batch": 2,
+        "people_by_frame": [
+          4,
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          320,
+          320
+        ],
+        "batch": 3,
+        "people_by_frame": [
+          4,
+          4,
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          320,
+          320
+        ],
+        "batch": 4,
+        "people_by_frame": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          512,
+          288
+        ],
+        "batch": 1,
+        "people_by_frame": [
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          512,
+          288
+        ],
+        "batch": 2,
+        "people_by_frame": [
+          4,
+          4
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          512,
+          288
+        ],
+        "batch": 3,
+        "people_by_frame": [
+          4,
+          4,
+          3
+        ],
+        "decoded_parity": "passed"
+      },
+      {
+        "input_size": [
+          512,
+          288
+        ],
+        "batch": 4,
+        "people_by_frame": [
+          4,
+          4,
+          3,
+          0
+        ],
+        "decoded_parity": "passed"
+      }
+    ],
+    "note": "One native ORT call per batch, matching separate-image decoded detections. Not a GPU FPS test."
+  }
+}
